@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Kinjal Mehendale</title>
+
+  <style>
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #020617;
+      color: #e5e5e5;
+      line-height: 1.7;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 750px;
+      margin: 100px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #888;
+      margin-top: 50px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #ccc;
+    }
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+      border-bottom: 1px solid #444;
+    }
+
+    a:hover {
+      border-bottom: 1px solid #fff;
+    }
+
+    .highlight {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Canvas should be here -->
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="container">
+
+    <h1>Kinjal Mehendale</h1>
+
+    <p>
+      Hey, I'm an 18 year old Electrical Engineering Undergrad and I work at the intersection of <span class="highlight">Biology</span> and 
+      <span class="highlight">Machine Learning</span>, focusing on gene expression 
+      analysis and predictive modeling for immunotherapy response. I'm also deeply interested in Oncology research and Biomedical Engineering
+    </p>
+
+    <h2>Work</h2>
+    <p>
+      I'm Currently building models on transcriptomic datasets to identify biomarkers 
+      and predict treatment outcomes. My recent work includes a classification 
+      pipeline achieving ~83% accuracy, with ongoing efforts to improve responder detection on Melanoma datasets.
+    </p>
+
+    <h2>Focus</h2>
+    <p>
+      Interested in Computational Biology, Prosthetics and Cancer research. 
+    </p>
+
+    <h2>Links</h2>
+    <p>
+      <a href="https://github.com/mehendale" target="_blank">GitHub</a><br>
+      <a href="mailto:kmmehendale_b25@ee.vjti.ac.in">Email</a>
+    </p>
+
+  </div>
+
+  <!-- ✅ Script should be INSIDE body at end -->
+  <script>
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    for (let i = 0; i < 80; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7
+      });
+    }
+
+    function draw() {
+      ctx.fillStyle = "#020617";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(120, 220, 255, 0.7)";
+        ctx.fill();
+      });
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          let dx = particles[i].x - particles[j].x;
+          let dy = particles[i].y - particles[j].y;
+          let dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = "rgba(120, 220, 255, 0.08)";
+            ctx.stroke();
+          }
+        }
+      }
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>
